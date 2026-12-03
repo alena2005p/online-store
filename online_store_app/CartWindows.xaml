@@ -9,10 +9,12 @@
         </Grid.RowDefinitions>
 
         <ListBox x:Name="CartList" Grid.Row="0" Margin="5">
-            <ListBoxItem>iPhone 15 - 1 шт.</ListBoxItem>
-            <ListBoxItem>Чехол для iPhone 15 - 1 шт.</ListBoxItem>
+            <!-- Тут ничего нет, потому что список будет заполняться из кода -->
         </ListBox>
 
         <Button Content="Оформить заказ" Grid.Row="1" Margin="5" Background="Orange" Click="BtnCheckout_Click"/>
     </Grid>
 </Window>
+
+
+

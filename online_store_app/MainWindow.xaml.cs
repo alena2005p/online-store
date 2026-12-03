@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic; 
 using System.Windows;
 using System.Data;
 using Oracle.ManagedDataAccess.Client;
@@ -7,7 +8,10 @@ namespace OnlineStore
 {
     public partial class MainWindow : Window
     {
-        string connStr = "User Id=SYSTEM;Password=ТВОЙ_ПАРОЛЬ;Data Source=localhost:1521/xepdb1";
+        // Глобальный список для хранения товаров в корзине
+        public static List<string> CartItems = new List<string>();
+
+        string connStr = "User Id=SYSTEM;Password=wrt56llm;Data Source=localhost:1521/xepdb1";
 
         public MainWindow()
         {
@@ -26,7 +30,6 @@ namespace OnlineStore
                     OracleDataAdapter da = new OracleDataAdapter(query, conn);
                     DataTable dt = new DataTable();
                     da.Fill(dt);
-
                     ProductsGrid.ItemsSource = dt.DefaultView;
                 }
             }
@@ -38,13 +41,26 @@ namespace OnlineStore
 
         private void BtnAddToCart_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Товар добавлен в корзину!");
+            // Проверяем, выбран ли товар в таблице
+            if (ProductsGrid.SelectedItem == null)
+            {
+                MessageBox.Show("Пожалуйста, выберите товар из списка!");
+                return;
+            }
+
+            // Получаем выбранную строку и берем из нее название товара (2-я колонка)
+            DataRowView row = (DataRowView)ProductsGrid.SelectedItem;
+            string productName = row["Product_Name"].ToString();
+
+            // Добавляем в наш глобальный список
+            CartItems.Add(productName);
+            MessageBox.Show($"Товар '{productName}' добавлен в корзину!");
         }
 
         private void BtnOpenCart_Click(object sender, RoutedEventArgs e)
         {
             CartWindow cart = new CartWindow();
-            cart.Show();
+            cart.ShowDialog(); // ShowDialog блокирует главное окно, пока открыта корзина
         }
 
         private void BtnManager_Click(object sender, RoutedEventArgs e)
