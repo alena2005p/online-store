@@ -1,0 +1,11 @@
+CREATE TABLE Users_3NF (
+    User_ID NUMBER PRIMARY KEY,
+    Login VARCHAR2(50) UNIQUE NOT NULL,
+    Password VARCHAR2(100) NOT NULL,
+    Role VARCHAR2(20) DEFAULT 'Manager'
+);
+
+INSERT INTO Users_3NF (User_ID, Login, Password, Role) VALUES (1, 'admin', '12345', 'Manager');
+INSERT INTO Users_3NF (User_ID, Login, Password, Role) VALUES (2, 'ivanov', 'qwerty', 'Manager');
+
+COMMIT;

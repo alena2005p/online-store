@@ -65,8 +65,9 @@ namespace OnlineStore
 
         private void BtnManager_Click(object sender, RoutedEventArgs e)
         {
-            ManagerWindow manager = new ManagerWindow();
-            manager.Show();
+            // Вместо открытия менеджера, открываем окно авторизации
+            LoginWindow loginWin = new LoginWindow();
+            loginWin.ShowDialog();
         }
     }
 }
